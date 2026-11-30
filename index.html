@@ -4,6 +4,30 @@
   <!-- Trakyo -->
   <script src="https://go.hiredindata.com/api/js/latest.js"></script>
   <script src="/hid-params.js"></script>
+  <!-- Meta Pixel -->
+  <script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+  n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+  document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  var HID_PIXEL_ID='1755736025502101';
+  fbq('init', HID_PIXEL_ID);
+  fbq('track', 'PageView');
+  // Count the webinar registration once per person (CompleteRegistration).
+  // The webinar page sends it when the form is submitted, with the
+  // registrant's details for matching, and leaves a hid_reg cookie on
+  // hiredindata.com. This page only sends it when that didn't happen, e.g.
+  // someone registered through the direct Tally link.
+  (function(){
+    try{
+      if(/(?:^|; )hid_reg=1/.test(document.cookie))return;
+      fbq('track','CompleteRegistration',{content_name:'Webinar registration'});
+      document.cookie='hid_reg=1; Max-Age=2592000; Path=/; Domain=hiredindata.com; SameSite=Lax; Secure';
+    }catch(e){}
+  })();
+  </script>
+  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1755736025502101&ev=PageView&noscript=1"></noscript>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>You're registered! | Hired in Data</title>
