@@ -15,14 +15,21 @@
   fbq('init', HID_PIXEL_ID);
   fbq('track', 'PageView');
   // Count the webinar registration once per person (CompleteRegistration).
-  // The webinar page sends it when the form is submitted, with the
-  // registrant's details for matching, and leaves a hid_reg cookie on
-  // hiredindata.com. This page only sends it when that didn't happen, e.g.
-  // someone registered through the direct Tally link.
+  // The webinar page sends it when the embedded form is submitted (with the
+  // registrant's details and event ID reg-<Tally submission id>) and leaves a
+  // hid_reg cookie on hiredindata.com. This page only sends it for people who
+  // registered through the direct Tally link ("Register here" fallback). Tally
+  // redirects here with ?sid=<submission id>, so:
+  //   - no sid (direct visit, old link)            -> nothing fires
+  //   - cookie already set (embed route or reload) -> nothing fires
+  //   - otherwise fire once, with the same reg-<sid> event ID a server-side
+  //     copy uses, so Meta deduplicates it, then set the cookie.
   (function(){
     try{
+      var sid=new URLSearchParams(window.location.search).get('sid');
+      if(!sid||!/^[A-Za-z0-9_-]{3,64}$/.test(sid))return;
       if(/(?:^|; )hid_reg=1/.test(document.cookie))return;
-      fbq('track','CompleteRegistration',{content_name:'Webinar registration'});
+      fbq('track','CompleteRegistration',{content_name:'Webinar registration'},{eventID:'reg-'+sid});
       document.cookie='hid_reg=1; Max-Age=2592000; Path=/; Domain=hiredindata.com; SameSite=Lax; Secure';
     }catch(e){}
   })();
