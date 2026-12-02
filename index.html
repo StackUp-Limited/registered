@@ -99,6 +99,10 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.025em;font-weight:800}
 .cal-side .btns{flex-direction:column;margin-top:0}
 .cal-side .btn{width:100%}
 .cal-side .join{margin-top:12px}
+.gcal-row{display:flex;align-items:center;gap:8px}
+.gcal-row .btn{flex:1}
+.gcal-arrow{flex:0 0 auto;width:44px;height:28px;color:var(--accent-ink)}
+.cal-hint{font-size:13px;font-weight:700;color:var(--accent-ink);margin-bottom:8px;letter-spacing:.02em}
 
 .video{margin-top:18px;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9}
 .video video{width:100%;height:100%;display:block}
@@ -124,6 +128,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 0 40px}
   .cal-card{grid-template-columns:1fr;gap:0}
   .cal-side .btns{flex-direction:row;flex-wrap:wrap}
   .cal-side .btn{width:auto;flex:1 1 100%}
+  .gcal-arrow{display:none}
 }
 </style>
 </head>
@@ -146,7 +151,7 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 0 40px}
   <div class="card cal-card">
     <div class="cal-main">
       <span class="step">Step 1</span>
-      <h2>Add it to your calendar</h2>
+      <h2>Click to add it to your calendar</h2>
       <p>It's live only, no replay, so this is the step that matters.</p>
       <div class="when">
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Wednesday 9 December</div>
@@ -162,7 +167,10 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 0 40px}
     </div>
     <div class="cal-side">
       <div class="btns">
-        <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Land+Your+Next+Data,+ML+or+AI+Role+by+March+2027+(Live+Workshop)&dates=20261209T230000Z/20261210T003000Z&details=Live+only,+no+replay.+Join+here:+https://meet.google.com/ifj-tymr-vqt&location=https://meet.google.com/ifj-tymr-vqt">📆 Google Calendar</a>
+        <div class="gcal-row">
+          <svg class="gcal-arrow" viewBox="0 0 44 28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14h36"/><path d="M30 6l8 8-8 8"/></svg>
+          <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Land+Your+Next+Data,+ML+or+AI+Role+by+March+2027+(Live+Workshop)&dates=20261209T230000Z/20261210T003000Z&details=Live+only,+no+replay.+Join+here:+https://meet.google.com/ifj-tymr-vqt&location=https://meet.google.com/ifj-tymr-vqt">📆 Google Calendar</a>
+        </div>
         <button class="btn ghost" id="icsBtn" type="button">Apple or Outlook (.ics)</button>
       </div>
       <p class="join">The invite is also in your email. Check junk if you can't see it.</p>
