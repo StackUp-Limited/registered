@@ -72,7 +72,7 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.025em;font-weight:800}
 .progress .bar i{display:block;height:100%;width:50%;background:var(--accent);border-radius:999px}
 .progress span{display:block;margin-top:8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#A9B3D8}
 
-.cards{max-width:1040px;margin-top:-72px;display:grid;gap:20px;padding-bottom:72px}
+.cards{margin-top:-72px;display:grid;gap:20px;padding-bottom:72px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px 26px;box-shadow:0 20px 50px -30px rgba(41,53,101,.35)}
 .step{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent-soft);padding:5px 10px;border-radius:999px;margin-bottom:12px}
 .card h2{font-size:26px;margin-bottom:8px}
@@ -80,11 +80,11 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.025em;font-weight:800}
 .when{display:flex;flex-wrap:wrap;gap:8px 20px;margin:16px 0 4px;font-weight:600}
 .when div{display:flex;align-items:center;gap:8px}
 .when svg{width:18px;height:18px;color:var(--accent-ink);flex:0 0 18px}
-.join{margin-top:12px;font-size:15px;color:var(--muted)}
+.join{margin-top:10px;font-size:15px;color:var(--muted)}
 .join a{color:var(--accent-ink);font-weight:600;word-break:break-all}
 
-.countdown{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.countdown div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.countdown{display:flex;gap:10px;margin:20px 0 4px}
+.countdown div{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
 .countdown b{display:block;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--night)}
 .countdown span{font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
 
@@ -92,16 +92,17 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.025em;font-weight:800}
 .btn:hover{background:var(--accent-hover);transform:translateY(-1px)}
 .btn.ghost{background:transparent;border:1.5px solid var(--line);box-shadow:none;color:var(--ink)}
 .btn.ghost:hover{border-color:var(--accent);background:var(--accent-soft)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 
-/* calendar card: text and countdown side by side on top, calendar buttons along the bottom */
-.cal-top{display:grid;grid-template-columns:1fr 260px;gap:28px;align-items:center}
-.cal-bottom{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
-.cal-btns{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+/* calendar card: text on the left, calendar buttons on the right (desktop) */
+.cal-card{display:grid;grid-template-columns:1fr 250px;gap:28px;align-items:center}
+.cal-side .btns{flex-direction:column;margin-top:0}
+.cal-side .btn{width:100%}
+.cal-side .join{margin-top:12px}
+.gcal-row{display:flex;align-items:center;gap:8px}
+.gcal-row .btn{flex:1}
 .gcal-arrow{flex:0 0 auto;width:44px;height:28px;color:var(--accent-ink)}
-
-/* video and consultation side by side */
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
-.pair .card{display:flex;flex-direction:column}
+.cal-hint{font-size:13px;font-weight:700;color:var(--accent-ink);margin-bottom:8px;letter-spacing:.02em}
 
 .video{margin-top:18px;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/9}
 .video video{width:100%;height:100%;display:block}
@@ -115,21 +116,18 @@ h1,h2,h3{line-height:1.15;letter-spacing:-.025em;font-weight:800}
 .call .step{background:rgba(138,191,236,.15);color:var(--accent)}
 .call p{color:var(--on-dark)}
 .call .btn{font-size:17px;padding:16px 26px}
-.booking{margin-top:20px;background:#fff;border-radius:16px;overflow:hidden;min-height:620px;flex:1}
+.booking{margin-top:20px;background:#fff;border-radius:16px;overflow:hidden;min-height:620px}
 .booking-alt{margin-top:12px;font-size:14px;text-align:center}
 .booking-alt a{color:var(--accent);font-weight:600}
 
 footer{text-align:center;color:var(--muted);font-size:13px;padding:0 0 40px}
 
-@media (max-width:900px){
-  .pair{grid-template-columns:1fr}
-}
 @media (max-width:600px){
   .hero{padding:20px 0 76px}
   .card{padding:24px 20px}
-  .cal-top{grid-template-columns:1fr;gap:0}
-  .countdown{margin-top:18px;grid-template-columns:repeat(4,1fr)}
-  .cal-btns .btn{flex:1 1 100%}
+  .cal-card{grid-template-columns:1fr;gap:0}
+  .cal-side .btns{flex-direction:row;flex-wrap:wrap}
+  .cal-side .btn{width:auto;flex:1 1 100%}
   .gcal-arrow{display:none}
 }
 </style>
@@ -151,16 +149,14 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 0 40px}
 
   <!-- STEP 1: CALENDAR -->
   <div class="card cal-card">
-    <div class="cal-top">
-      <div class="cal-main">
-        <span class="step">Step 1</span>
-        <h2>Click to add it to your calendar</h2>
-        <p>It's live only, no replay, so this is the step that matters.</p>
-        <div class="when">
-          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Wednesday 9 December</div>
-          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span id="localTime">6pm ET</span></div>
-          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 10l5-3v10l-5-3M3 6h12v12H3z"/></svg>Google Meet</div>
-        </div>
+    <div class="cal-main">
+      <span class="step">Step 1</span>
+      <h2>Click to add it to your calendar</h2>
+      <p>It's live only, no replay, so this is the step that matters.</p>
+      <div class="when">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Wednesday 9 December</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span id="localTime">6pm ET</span></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 10l5-3v10l-5-3M3 6h12v12H3z"/></svg>Google Meet</div>
       </div>
       <div class="countdown" id="countdown">
         <div><b id="cd-d">--</b><span>Days</span></div>
@@ -169,40 +165,38 @@ footer{text-align:center;color:var(--muted);font-size:13px;padding:0 0 40px}
         <div><b id="cd-s">--</b><span>Secs</span></div>
       </div>
     </div>
-    <div class="cal-bottom">
-      <div class="cal-btns">
-        <svg class="gcal-arrow" viewBox="0 0 44 28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14h36"/><path d="M30 6l8 8-8 8"/></svg>
-        <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Land+Your+Next+Data,+ML+or+AI+Role+by+March+2027+(Live+Workshop)&dates=20261209T230000Z/20261210T003000Z&details=Live+only,+no+replay.+Join+here:+https://meet.google.com/ifj-tymr-vqt&location=https://meet.google.com/ifj-tymr-vqt">📆 Google Calendar</a>
+    <div class="cal-side">
+      <div class="btns">
+        <div class="gcal-row">
+          <svg class="gcal-arrow" viewBox="0 0 44 28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14h36"/><path d="M30 6l8 8-8 8"/></svg>
+          <a class="btn" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Land+Your+Next+Data,+ML+or+AI+Role+by+March+2027+(Live+Workshop)&dates=20261209T230000Z/20261210T003000Z&details=Live+only,+no+replay.+Join+here:+https://meet.google.com/ifj-tymr-vqt&location=https://meet.google.com/ifj-tymr-vqt">📆 Google Calendar</a>
+        </div>
         <button class="btn ghost" id="icsBtn" type="button">Apple or Outlook (.ics)</button>
       </div>
       <p class="join">The invite is also in your email. Check junk if you can't see it.</p>
     </div>
   </div>
 
-  <div class="pair">
-
-    <!-- VIDEO -->
-    <div class="card">
-      <span class="step">A quick message</span>
-      <h2>A quick message before the workshop</h2>
-      <div class="video">
-        <video controls playsinline muted autoplay preload="metadata" poster="assets/video01_poster.jpg">
-          <source src="assets/video01.mp4" type="video/mp4">
-        </video>
-      </div>
+  <!-- VIDEO -->
+  <div class="card">
+    <span class="step">A quick message</span>
+    <h2>A quick message before the workshop</h2>
+    <div class="video">
+      <video controls playsinline muted autoplay preload="metadata" poster="assets/video01_poster.jpg">
+        <source src="assets/video01.mp4" type="video/mp4">
+      </video>
     </div>
+  </div>
 
-    <!-- STEP 2: CONSULTATION -->
-    <div class="card call">
-      <span class="step">Step 2</span>
-      <h2>Book your free consultation before the workshop</h2>
-      <p>We hold a limited number of one to one consultations before Wednesday 9 December, for registrants only. 30 to 45 minutes with our team on your search: where it's stuck, which of the three Ps to fix first, and what we'd do in your position. If we can't help, we'll say so.</p>
-      <p style="margin-top:10px"><b>The workshop shows you the system. The consultation applies it to you.</b></p>
-      <div class="booking"><div data-aura-scheduler data-url="https://app.aura-app.ai/hiredindata/workshop-call?theme_preset=light&amp;aura_setter=93912786" data-mode="inline" data-height="auto"></div></div>
-      <p class="booking-alt">Calendar not loading? <a href="https://app.aura-app.ai/hiredindata/workshop-call?theme_preset=light&amp;aura_setter=93912786" target="_blank" rel="noopener">Book here →</a></p>
-      <p class="booking-alt">It's a real conversation about your search. If you'd like your partner or family in on it, bring them.</p>
-    </div>
-
+  <!-- STEP 2: CONSULTATION -->
+  <div class="card call">
+    <span class="step">Step 2</span>
+    <h2>Book your free consultation before the workshop</h2>
+    <p>We hold a limited number of one to one consultations before Wednesday 9 December, for registrants only. 30 to 45 minutes with our team on your search: where it's stuck, which of the three Ps to fix first, and what we'd do in your position. If we can't help, we'll say so.</p>
+    <p style="margin-top:10px"><b>The workshop shows you the system. The consultation applies it to you.</b></p>
+    <div class="booking"><div data-aura-scheduler data-url="https://app.aura-app.ai/hiredindata/workshop-call?theme_preset=light&amp;aura_setter=93912786" data-mode="inline" data-height="auto"></div></div>
+    <p class="booking-alt">Calendar not loading? <a href="https://app.aura-app.ai/hiredindata/workshop-call?theme_preset=light&amp;aura_setter=93912786" target="_blank" rel="noopener">Book here →</a></p>
+    <p class="booking-alt">It's a real conversation about your search. If you'd like your partner or family in on it, bring them.</p>
   </div>
 
   <!-- PREP -->
